@@ -4,9 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roger | XR Project Portfolio</title>
+
+<title>Roger | Industrial XR Portfolio</title>
 
 <style>
+
+/* =================================
+   1. COLOUR PALETTE & GLOBAL STYLE
+================================= */
+
+:root {
+    --bg: #151B19;
+    --surface: #202A25;
+    --surface2: #29362E;
+    --green: #829B83;
+    --lime: #A7B99A;
+    --text: #E5EAE4;
+    --muted: #A4AEA5;
+    --border: #354139;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -15,146 +32,326 @@
 }
 
 body {
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
-    background: #10141c;
-    color: #e8edf5;
     line-height: 1.7;
 }
+
+/* =================================
+   2. NAVIGATION
+================================= */
 
 nav {
     position: sticky;
     top: 0;
-    background: #151c27;
-    padding: 18px 8%;
+    z-index: 10;
+    background: rgba(21,27,25,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 8%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #293344;
-    z-index: 10;
 }
 
 nav strong {
-    color: #70b7ff;
-    font-size: 19px;
+    color: var(--green);
+    font-size: 21px;
 }
 
 nav a {
-    color: #c4cfdd;
+    color: var(--muted);
     text-decoration: none;
-    margin-left: 22px;
-    font-size: 14px;
+    margin-left: 23px;
+    font-size: 13px;
+    transition: color 0.2s;
 }
 
 nav a:hover {
-    color: #70b7ff;
+    color: var(--lime);
 }
+
+/* =================================
+   3. GENERAL LAYOUT
+================================= */
 
 .container {
-    max-width: 1050px;
+    max-width: 1100px;
     margin: auto;
-    padding: 65px 25px;
-}
-
-.hero {
-    min-height: 480px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    padding: 75px 28px;
 }
 
 .tag {
-    color: #70b7ff;
-    font-size: 13px;
+    color: var(--green);
+    font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
+    font-weight: bold;
 }
 
 h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.15;
-    margin: 20px 0;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.08;
+    margin: 22px 0;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: var(--green);
 }
 
 h2 {
-    font-size: 30px;
-    margin-bottom: 20px;
+    font-size: 32px;
+    margin: 12px 0 25px;
 }
 
 h3 {
-    color: #70b7ff;
-    margin-bottom: 10px;
+    color: var(--lime);
+    margin-bottom: 12px;
 }
 
 p {
-    color: #aab7c8;
-    margin-bottom: 15px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+/* =================================
+   4. HERO SECTION
+================================= */
+
+.hero {
+    min-height: 570px;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 45px;
 }
 
 .hero p {
-    max-width: 650px;
-    font-size: 18px;
+    max-width: 540px;
+    font-size: 17px;
 }
 
 .button {
     display: inline-block;
     margin-top: 20px;
     padding: 12px 22px;
-    background: #287bc4;
-    color: white;
+
+    background: var(--green);
+    color: #151B19;
+
     text-decoration: none;
-    border-radius: 6px;
-    width: fit-content;
+    font-weight: bold;
+    border-radius: 5px;
+
+    transition: 0.2s;
 }
 
-.section {
-    border-top: 1px solid #293344;
+.button:hover {
+    background: var(--lime);
 }
+
+/* =================================
+   5. PROJECT OVERVIEW PANEL
+================================= */
+
+.hero-visual {
+    border: 1px solid var(--border);
+
+    background: linear-gradient(
+        145deg,
+        #29372E,
+        #1B241F
+    );
+
+    border-radius: 12px;
+    padding: 28px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border: 1px solid #829B8325;
+    border-radius: 50%;
+
+    right: -80px;
+    top: -80px;
+}
+
+.visual-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.metric {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.metric strong {
+    display: block;
+    font-size: 25px;
+    color: var(--lime);
+}
+
+.metric span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.status {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 5px 10px;
+
+    border: 1px solid #829B8360;
+    color: var(--lime);
+
+    font-size: 11px;
+    border-radius: 20px;
+}
+
+/* =================================
+   6. SECTION STYLING
+================================= */
+
+.section {
+    border-top: 1px solid var(--border);
+}
+
+/* =================================
+   7. CARDS & SPRINTS
+================================= */
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+
+    gap: 18px;
 }
 
 .card {
-    background: #192230;
-    border: 1px solid #29384b;
-    border-radius: 10px;
-    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 25px;
+
+    transition: 0.25s;
 }
 
-.card p {
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.card p,
+.card li {
     font-size: 14px;
 }
 
-ul {
-    padding-left: 20px;
-    color: #aab7c8;
+.card ul {
+    padding-left: 19px;
+    color: var(--muted);
 }
 
-li {
+.card li {
     margin-bottom: 8px;
 }
 
-.placeholder {
-    background: #151c27;
-    border: 1px dashed #42536a;
-    border-radius: 8px;
-    padding: 22px;
-    color: #8293a8;
-    font-size: 14px;
-    margin-top: 15px;
+.number {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
+
+.sprint {
+    border-top: 3px solid var(--green);
+}
+
+.sprint:nth-child(2) {
+    border-top-color: #9BAF98;
+}
+
+.sprint:nth-child(3) {
+    border-top-color: var(--lime);
+}
+
+/* =================================
+   8. PLACEHOLDER / EVIDENCE AREAS
+================================= */
+
+.placeholder {
+    background: var(--surface2);
+    border: 1px dashed #536657;
+
+    padding: 17px;
+    border-radius: 6px;
+
+    color: var(--muted);
+    font-size: 13px;
+
+    margin-top: 18px;
+}
+
+/* =================================
+   9. TECHNICAL CONTRIBUTION
+================================= */
+
+.technical-box {
+    background: linear-gradient(
+        120deg,
+        #25342B,
+        #1B241F
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 35px;
+}
+
+/* =================================
+   10. REFLECTION
+================================= */
+
+.reflection {
+    border-top: 2px solid var(--green);
+}
+
+/* =================================
+   11. FOOTER
+================================= */
 
 footer {
     text-align: center;
     padding: 35px;
-    border-top: 1px solid #293344;
-    color: #8293a8;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
     font-size: 13px;
 }
 
-@media(max-width: 650px) {
+/* =================================
+   12. MOBILE RESPONSIVENESS
+================================= */
+
+@media(max-width: 700px) {
+
     nav {
         flex-direction: column;
         gap: 12px;
@@ -162,48 +359,120 @@ footer {
 
     nav a {
         margin: 0 7px;
-        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .container {
+        padding: 55px 22px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-    <strong>Roger.</strong>
+
+    <strong>
+        Roger<span style="color:#A7B99A">.</span>
+    </strong>
+
     <div>
         <a href="#about">About</a>
         <a href="#sprints">Sprints</a>
         <a href="#technical">Technical</a>
         <a href="#reflection">Reflection</a>
     </div>
+
 </nav>
 
+
+<!-- HERO SECTION -->
+
 <header class="container hero">
-    <span class="tag">Individual Project Portfolio · 2026</span>
 
-    <h1>Industrial XR<br>
-    <span style="color:#70b7ff;">SIF-400 Project</span></h1>
+    <div>
 
-    <p>
-        Documenting my individual contributions to the development
-        of an interactive industrial monitoring application using
-        Unity, Meta Quest 3 and industrial data integration.
-    </p>
+        <span class="tag">
+            Individual Project Portfolio · 2026
+        </span>
 
-    <a class="button" href="#sprints">Explore my contributions ↓</a>
+        <h1>
+            Industrial<br>
+            <span>XR Development.</span>
+        </h1>
+
+        <p>
+            Exploring the intersection of industrial technology,
+            data visualization and extended reality through
+            the SIF-400 project.
+        </p>
+
+        <a class="button" href="#sprints">
+            Explore my work ↓
+        </a>
+
+    </div>
+
+
+    <!-- PROJECT OVERVIEW PANEL -->
+
+    <div class="hero-visual">
+
+        <span class="visual-label">
+            PROJECT OVERVIEW / SIF-400
+        </span>
+
+        <div class="metric">
+            <strong>01</strong>
+            <span>Industrial XR application</span>
+        </div>
+
+        <div class="metric">
+            <strong>02</strong>
+            <span>Unity & Meta Quest 3</span>
+        </div>
+
+        <div class="metric">
+            <strong>03</strong>
+            <span>Industrial data integration</span>
+        </div>
+
+        <span class="status">
+            ● PROJECT PORTFOLIO
+        </span>
+
+    </div>
+
 </header>
 
+
+<!-- ABOUT SECTION -->
+
 <section class="container section" id="about">
-    <span class="tag">Introduction</span>
+
+    <span class="tag">
+        Introduction / 01
+    </span>
+
     <h2>About the project</h2>
 
     <p>
         The project focuses on developing an XR-based monitoring
         application for the SIF-400 industrial station.
-        The goal is to visualize industrial measurements
-        through an interactive virtual reality interface.
+        The goal is to visualize industrial measurements through
+        an interactive virtual reality interface.
     </p>
 
     <p>
@@ -211,99 +480,199 @@ footer {
         technical contributions and reflections throughout
         Sprints 1–3.
     </p>
+
 </section>
 
+
+<!-- SPRINT CONTRIBUTIONS -->
+
 <section class="container section" id="sprints">
-    <span class="tag">01 · Individual contribution tracking</span>
+
+    <span class="tag">
+        Development timeline / 02
+    </span>
+
     <h2>My sprint contributions</h2>
 
     <div class="grid">
-        <div class="card">
-            <h3>Sprint 1</h3>
-            <p>End-to-end thin slice</p>
+
+
+        <!-- SPRINT 1 -->
+
+        <div class="card sprint">
+
+            <div class="number">
+                SPRINT 01 / FOUNDATION
+            </div>
+
+            <h3>Getting started</h3>
+
+            <p>
+                End-to-end thin slice
+            </p>
+
             <ul>
                 <li>Development environment setup</li>
                 <li>Initial XR application</li>
                 <li>Project planning and coordination</li>
             </ul>
+
             <div class="placeholder">
                 Add Jira keys, challenges and evidence.
             </div>
+
         </div>
 
-        <div class="card">
-            <h3>Sprint 2</h3>
-            <p>Real data through pipeline</p>
+
+        <!-- SPRINT 2 -->
+
+        <div class="card sprint">
+
+            <div class="number">
+                SPRINT 02 / INTEGRATION
+            </div>
+
+            <h3>Connecting data</h3>
+
+            <p>
+                Real data through pipeline
+            </p>
+
             <ul>
                 <li>Industrial data integration</li>
                 <li>Node-RED and OPC UA</li>
                 <li>Data pipeline testing</li>
             </ul>
+
             <div class="placeholder">
                 Add Jira keys, challenges and evidence.
             </div>
+
         </div>
 
-        <div class="card">
-            <h3>Sprint 3</h3>
-            <p>Meaningful visualization</p>
+
+        <!-- SPRINT 3 -->
+
+        <div class="card sprint">
+
+            <div class="number">
+                SPRINT 03 / VISUALIZATION
+            </div>
+
+            <h3>Making it interactive</h3>
+
+            <p>
+                Meaningful visualization
+            </p>
+
             <ul>
                 <li>Unity XR interface</li>
                 <li>Interactive dashboard panels</li>
                 <li>Usability improvements</li>
             </ul>
+
             <div class="placeholder">
                 Add Jira keys, challenges and evidence.
             </div>
+
         </div>
+
     </div>
+
 </section>
+
+
+<!-- TECHNICAL CONTRIBUTION -->
 
 <section class="container section" id="technical">
-    <span class="tag">02 · Technical contribution</span>
-    <h2>Technical deep dive</h2>
 
-    <h3>Interactive XR monitoring interface</h3>
+    <span class="tag">
+        Engineering / 03
+    </span>
 
-    <p>
-        This section will explain one of my individual
-        technical contributions, including the problem,
-        implementation, technical decisions and results.
-    </p>
+    <h2>Technical contribution</h2>
 
-    <div class="placeholder">
-        Add technical explanations, Unity screenshots,
-        code excerpts and implementation evidence here.
+    <div class="technical-box">
+
+        <h3>
+            Interactive XR monitoring interface
+        </h3>
+
+        <p>
+            A closer look at my technical work, including
+            the problems encountered, implementation decisions
+            and the results of development.
+        </p>
+
+        <div class="placeholder">
+            Add Unity screenshots, code excerpts,
+            technical explanations and Jira references.
+        </div>
+
     </div>
+
 </section>
+
+
+<!-- REFLECTION -->
 
 <section class="container section" id="reflection">
-    <span class="tag">03 · Self-assessment</span>
-    <h2>Reflection and learning</h2>
+
+    <span class="tag">
+        Learning / 04
+    </span>
+
+    <h2>Reflection and development</h2>
 
     <div class="grid">
-        <div class="card">
+
+
+        <div class="card reflection">
+
             <h3>What went well</h3>
-            <p>Add examples of successful contributions
-            and collaboration.</p>
+
+            <p>
+                Document successful contributions,
+                collaboration and lessons learned.
+            </p>
+
         </div>
 
-        <div class="card">
-            <h3>What was challenging</h3>
-            <p>Describe technical difficulties and
-            how you handled them.</p>
+
+        <div class="card reflection">
+
+            <h3>Challenges</h3>
+
+            <p>
+                Explain technical difficulties,
+                decisions and how they were handled.
+            </p>
+
         </div>
 
-        <div class="card">
+
+        <div class="card reflection">
+
             <h3>Looking ahead</h3>
-            <p>Explain what you want to improve
-            during Sprint 4.</p>
+
+            <p>
+                Identify improvements and goals
+                for Sprint 4.
+            </p>
+
         </div>
+
     </div>
+
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
-    Roger · Individual Project Portfolio · 2026
+
+    Roger · Industrial XR Portfolio · 2026
+
 </footer>
 
 </body>
