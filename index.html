@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roger | XR Project Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10141c;
+    color: #e8edf5;
+    line-height: 1.7;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    background: #151c27;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #293344;
+    z-index: 10;
+}
+
+nav strong {
+    color: #70b7ff;
+    font-size: 19px;
+}
+
+nav a {
+    color: #c4cfdd;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #70b7ff;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    color: #70b7ff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #70b7ff;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #aab7c8;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    font-size: 18px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #287bc4;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    width: fit-content;
+}
+
+.section {
+    border-top: 1px solid #293344;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #192230;
+    border: 1px solid #29384b;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.card p {
+    font-size: 14px;
+}
+
+ul {
+    padding-left: 20px;
+    color: #aab7c8;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.placeholder {
+    background: #151c27;
+    border: 1px dashed #42536a;
+    border-radius: 8px;
+    padding: 22px;
+    color: #8293a8;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid #293344;
+    color: #8293a8;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <strong>Roger.</strong>
+    <div>
+        <a href="#about">About</a>
+        <a href="#sprints">Sprints</a>
+        <a href="#technical">Technical</a>
+        <a href="#reflection">Reflection</a>
+    </div>
+</nav>
+
+<header class="container hero">
+    <span class="tag">Individual Project Portfolio · 2026</span>
+
+    <h1>Industrial XR<br>
+    <span style="color:#70b7ff;">SIF-400 Project</span></h1>
+
+    <p>
+        Documenting my individual contributions to the development
+        of an interactive industrial monitoring application using
+        Unity, Meta Quest 3 and industrial data integration.
+    </p>
+
+    <a class="button" href="#sprints">Explore my contributions ↓</a>
+</header>
+
+<section class="container section" id="about">
+    <span class="tag">Introduction</span>
+    <h2>About the project</h2>
+
+    <p>
+        The project focuses on developing an XR-based monitoring
+        application for the SIF-400 industrial station.
+        The goal is to visualize industrial measurements
+        through an interactive virtual reality interface.
+    </p>
+
+    <p>
+        This portfolio documents my individual work,
+        technical contributions and reflections throughout
+        Sprints 1–3.
+    </p>
+</section>
+
+<section class="container section" id="sprints">
+    <span class="tag">01 · Individual contribution tracking</span>
+    <h2>My sprint contributions</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Sprint 1</h3>
+            <p>End-to-end thin slice</p>
+            <ul>
+                <li>Development environment setup</li>
+                <li>Initial XR application</li>
+                <li>Project planning and coordination</li>
+            </ul>
+            <div class="placeholder">
+                Add Jira keys, challenges and evidence.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Sprint 2</h3>
+            <p>Real data through pipeline</p>
+            <ul>
+                <li>Industrial data integration</li>
+                <li>Node-RED and OPC UA</li>
+                <li>Data pipeline testing</li>
+            </ul>
+            <div class="placeholder">
+                Add Jira keys, challenges and evidence.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Sprint 3</h3>
+            <p>Meaningful visualization</p>
+            <ul>
+                <li>Unity XR interface</li>
+                <li>Interactive dashboard panels</li>
+                <li>Usability improvements</li>
+            </ul>
+            <div class="placeholder">
+                Add Jira keys, challenges and evidence.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container section" id="technical">
+    <span class="tag">02 · Technical contribution</span>
+    <h2>Technical deep dive</h2>
+
+    <h3>Interactive XR monitoring interface</h3>
+
+    <p>
+        This section will explain one of my individual
+        technical contributions, including the problem,
+        implementation, technical decisions and results.
+    </p>
+
+    <div class="placeholder">
+        Add technical explanations, Unity screenshots,
+        code excerpts and implementation evidence here.
+    </div>
+</section>
+
+<section class="container section" id="reflection">
+    <span class="tag">03 · Self-assessment</span>
+    <h2>Reflection and learning</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>What went well</h3>
+            <p>Add examples of successful contributions
+            and collaboration.</p>
+        </div>
+
+        <div class="card">
+            <h3>What was challenging</h3>
+            <p>Describe technical difficulties and
+            how you handled them.</p>
+        </div>
+
+        <div class="card">
+            <h3>Looking ahead</h3>
+            <p>Explain what you want to improve
+            during Sprint 4.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    Roger · Individual Project Portfolio · 2026
+</footer>
+
+</body>
+</html>
