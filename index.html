@@ -4,675 +4,1166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Roger | Industrial XR Portfolio</title>
+<meta name="theme-color" content="#151b18">
+<meta name="description" content="Individual project portfolio documenting collaborative development and individual contributions to an Industrial XR monitoring application for the SIF-400 project.">
+<title>Roger — Industrial XR Portfolio</title>
 
 <style>
-
-/* =================================
-   1. COLOUR PALETTE & GLOBAL STYLE
-================================= */
-
 :root {
-    --bg: #151B19;
-    --surface: #202A25;
-    --surface2: #29362E;
-    --green: #829B83;
-    --lime: #A7B99A;
-    --text: #E5EAE4;
-    --muted: #A4AEA5;
-    --border: #354139;
+  --bg: #151b18;
+  --bg-soft: #1b2420;
+  --panel: #202c26;
+  --line: #34443a;
+  --text: #e7ece7;
+  --muted: #aab8ad;
+  --subtle: #7f9184;
+  --sage: #91a991;
+  --sage-light: #b5c5ae;
+  --sage-dark: #647d68;
+  --amber: #c6a878;
+  --radius: 18px;
+  --max: 1120px;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
 }
 
-/* =================================
-   2. NAVIGATION
-================================= */
+a { color: inherit; }
 
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(21,27,25,0.96);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 17px 8%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(21,27,24,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(145,169,145,.16);
 }
 
-nav strong {
-    color: var(--green);
-    font-size: 21px;
+.nav {
+  max-width: var(--max);
+  margin: auto;
+  padding: 16px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-nav a {
-    color: var(--muted);
-    text-decoration: none;
-    margin-left: 23px;
-    font-size: 13px;
-    transition: color 0.2s;
+.brand {
+  font-weight: 750;
+  letter-spacing: -.03em;
+  color: var(--sage-light);
+  text-decoration: none;
+  font-size: 1.08rem;
 }
 
-nav a:hover {
-    color: var(--lime);
+.navlinks {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
 }
 
-/* =================================
-   3. GENERAL LAYOUT
-================================= */
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 75px 28px;
+.navlinks a {
+  font-size: .82rem;
+  color: var(--muted);
+  text-decoration: none;
 }
 
-.tag {
-    color: var(--green);
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: bold;
+.navlinks a:hover { color: var(--sage-light); }
+
+.wrap {
+  max-width: var(--max);
+  margin: auto;
+  padding-left: 26px;
+  padding-right: 26px;
+}
+
+.hero {
+  padding-top: 88px;
+  padding-bottom: 82px;
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.eyebrow, .section-kicker {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--sage);
+  font-weight: 750;
 }
 
 h1 {
-    font-size: clamp(42px, 6vw, 76px);
-    line-height: 1.08;
-    margin: 22px 0;
-    letter-spacing: -2px;
+  font-size: clamp(2.8rem,6vw,5.25rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  margin: 19px 0 24px;
 }
 
 h1 span {
-    color: var(--green);
+  display: block;
+  color: var(--sage);
+}
+
+.lead {
+  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+}
+
+.btn.primary {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #152019;
+}
+
+.btn.secondary {
+  color: var(--sage-light);
+}
+
+.hero-card {
+  background: linear-gradient(145deg,#26362d,#1b2821);
+  border: 1px solid #3b5042;
+  border-radius: 22px;
+  padding: 28px;
+}
+
+.card-label {
+  font-size: .68rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  font-weight: 750;
+}
+
+.overview-row {
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(181,197,174,.13);
+}
+
+.overview-row strong {
+  display: block;
+  font-size: 1.45rem;
+  color: var(--sage-light);
+}
+
+.overview-row span {
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-flex;
+  border: 1px solid #526b58;
+  color: var(--sage-light);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: .7rem;
+  margin-top: 18px;
+}
+
+.section {
+  padding-top: 76px;
+  padding-bottom: 76px;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 760px;
+  margin-bottom: 32px;
 }
 
 h2 {
-    font-size: 32px;
-    margin: 12px 0 25px;
+  font-size: clamp(1.8rem,3.5vw,2.6rem);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  margin: 12px 0 16px;
 }
 
 h3 {
-    color: var(--lime);
-    margin-bottom: 12px;
+  font-size: 1.13rem;
+  margin-bottom: 10px;
 }
 
 p {
-    color: var(--muted);
-    margin-bottom: 16px;
+  color: var(--muted);
+  margin-bottom: 14px;
 }
 
-/* =================================
-   4. HERO SECTION
-================================= */
-
-.hero {
-    min-height: 570px;
-
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: center;
-    gap: 45px;
-}
-
-.hero p {
-    max-width: 540px;
-    font-size: 17px;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 12px 22px;
-
-    background: var(--green);
-    color: #151B19;
-
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-
-    transition: 0.2s;
-}
-
-.button:hover {
-    background: var(--lime);
-}
-
-/* =================================
-   5. PROJECT OVERVIEW PANEL
-================================= */
-
-.hero-visual {
-    border: 1px solid var(--border);
-
-    background: linear-gradient(
-        145deg,
-        #29372E,
-        #1B241F
-    );
-
-    border-radius: 12px;
-    padding: 28px;
-
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-visual::before {
-    content: "";
-    position: absolute;
-
-    width: 220px;
-    height: 220px;
-
-    border: 1px solid #829B8325;
-    border-radius: 50%;
-
-    right: -80px;
-    top: -80px;
-}
-
-.visual-label {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 1px;
-}
-
-.metric {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.metric strong {
-    display: block;
-    font-size: 25px;
-    color: var(--lime);
-}
-
-.metric span {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.status {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 5px 10px;
-
-    border: 1px solid #829B8360;
-    color: var(--lime);
-
-    font-size: 11px;
-    border-radius: 20px;
-}
-
-/* =================================
-   6. SECTION STYLING
-================================= */
-
-.section {
-    border-top: 1px solid var(--border);
-}
-
-/* =================================
-   7. CARDS & SPRINTS
-================================= */
+.small { font-size: .86rem; }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(230px, 1fr)
-    );
-
-    gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
 }
 
-.card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 25px;
-
-    transition: 0.25s;
+.grid.three {
+  grid-template-columns: repeat(3,minmax(0,1fr));
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    border-color: var(--green);
+.panel {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
 }
 
-.card p,
-.card li {
-    font-size: 14px;
+.panel.soft { background: var(--panel); }
+
+.label {
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--sage);
+  font-weight: 750;
+  margin-bottom: 10px;
+  display: block;
 }
 
-.card ul {
-    padding-left: 19px;
-    color: var(--muted);
+ul.clean {
+  list-style: none;
+  margin-top: 13px;
 }
 
-.card li {
-    margin-bottom: 8px;
+ul.clean li {
+  position: relative;
+  padding-left: 19px;
+  color: var(--muted);
+  margin: 8px 0;
+  font-size: .9rem;
 }
 
-.number {
-    color: var(--green);
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+ul.clean li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
 }
+
+.note {
+  border-left: 3px solid var(--sage-dark);
+  padding: 13px 17px;
+  background: rgba(145,169,145,.07);
+  border-radius: 0 10px 10px 0;
+  color: var(--muted);
+  font-size: .88rem;
+  margin-top: 18px;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.flow-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 12px;
+  text-align: center;
+}
+
+.flow-item strong {
+  display: block;
+  font-size: .87rem;
+  color: var(--sage-light);
+}
+
+.flow-item span {
+  display: block;
+  color: var(--subtle);
+  font-size: .72rem;
+  margin-top: 5px;
+}
+
+.flow-item.lead-by-teammate {
+  border-color: #6a745d;
+  background: #293329;
+}
+
+.flow-note {
+  font-size: .78rem;
+  color: var(--subtle);
+  margin-top: 12px;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.role-card {
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.role-card.you { border-top: 3px solid var(--sage); }
+.role-card.team { border-top: 3px solid var(--amber); }
+
+.role-tag {
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-weight: 800;
+  color: var(--sage);
+}
+
+.role-card.team .role-tag { color: var(--amber); }
 
 .sprint {
-    border-top: 3px solid var(--green);
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-soft);
 }
 
-.sprint:nth-child(2) {
-    border-top-color: #9BAF98;
+.sprint-head {
+  padding: 23px 25px;
+  background: linear-gradient(100deg,#243129,#1c2620);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
 }
 
-.sprint:nth-child(3) {
-    border-top-color: var(--lime);
+.sprint-head h3 {
+  font-size: 1.28rem;
+  margin: 0;
 }
 
-/* =================================
-   8. PLACEHOLDER / EVIDENCE AREAS
-================================= */
-
-.placeholder {
-    background: var(--surface2);
-    border: 1px dashed #536657;
-
-    padding: 17px;
-    border-radius: 6px;
-
-    color: var(--muted);
-    font-size: 13px;
-
-    margin-top: 18px;
+.sprint-head p {
+  font-size: .82rem;
+  margin: 5px 0 0;
 }
 
-/* =================================
-   9. TECHNICAL CONTRIBUTION
-================================= */
-
-.technical-box {
-    background: linear-gradient(
-        120deg,
-        #25342B,
-        #1B241F
-    );
-
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 35px;
+.sprint-body {
+  padding: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
 }
 
-/* =================================
-   10. REFLECTION
-================================= */
+.sprint-body h4 {
+  font-size: .83rem;
+  color: var(--sage-light);
+  margin-bottom: 8px;
+}
+
+.sprint-body ul {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.sprint-body li { margin: 7px 0; }
+
+.status {
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  border-radius: 99px;
+  color: var(--sage-light);
+  font-size: .7rem;
+}
+
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+figure {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  background: #202923;
+}
+
+figcaption {
+  padding: 13px 14px;
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+figcaption strong {
+  display: block;
+  color: var(--text);
+  font-size: .83rem;
+  margin-bottom: 3px;
+}
+
+.tech-list {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tech {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  background: var(--panel);
+}
+
+.tech strong {
+  display: block;
+  color: var(--sage-light);
+  font-size: .88rem;
+}
+
+.tech span {
+  font-size: .75rem;
+  color: var(--subtle);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+th,td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: .83rem;
+  vertical-align: top;
+}
+
+th {
+  background: var(--panel);
+  color: var(--sage-light);
+}
+
+td { color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
 
 .reflection {
-    border-top: 2px solid var(--green);
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
 }
 
-/* =================================
-   11. FOOTER
-================================= */
+.reflection .panel { min-height: 190px; }
+
+.quote {
+  font-size: 1.03rem;
+  color: var(--sage-light);
+  line-height: 1.65;
+}
 
 footer {
-    text-align: center;
-    padding: 35px;
-
-    border-top: 1px solid var(--border);
-
-    color: var(--muted);
-    font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding: 32px 26px;
+  text-align: center;
+  color: var(--subtle);
+  font-size: .78rem;
 }
 
-/* =================================
-   12. MOBILE RESPONSIVENESS
-================================= */
+footer span { color: var(--sage-light); }
 
-@media(max-width: 700px) {
-
-    nav {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 0 7px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 55px;
-    }
-
-    h1 {
-        font-size: 45px;
-    }
-
-    .container {
-        padding: 55px 22px;
-    }
+@media(max-width:850px) {
+  .hero { grid-template-columns: 1fr; gap: 35px; }
+  .grid.three,.evidence,.tech-list,.reflection {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .flow { grid-template-columns: 1fr; }
 }
 
+@media(max-width:620px) {
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 13px 20px;
+    gap: 10px;
+  }
+  .navlinks { gap: 13px; }
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .hero { padding-top: 48px; padding-bottom: 55px; }
+  .section { padding-top: 55px; padding-bottom: 55px; }
+  .grid,.grid.three,.role-grid,.sprint-body,
+  .evidence,.tech-list,.reflection {
+    grid-template-columns: 1fr;
+  }
+  .sprint-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
 </style>
 </head>
 
 <body>
-
-<!-- NAVIGATION -->
-
-<nav>
-
-    <strong>
-        Roger<span style="color:#A7B99A">.</span>
-    </strong>
-
-    <div>
-        <a href="#about">About</a>
-        <a href="#sprints">Sprints</a>
-        <a href="#technical">Technical</a>
-        <a href="#reflection">Reflection</a>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#top">Roger.</a>
+    <div class="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#role">My role</a>
+      <a href="#sprints">Sprints</a>
+      <a href="#technical">Technical</a>
+      <a href="#reflection">Reflection</a>
     </div>
-
-</nav>
-
-
-<!-- HERO SECTION -->
-
-<header class="container hero">
-
-    <div>
-
-        <span class="tag">
-            Individual Project Portfolio · 2026
-        </span>
-
-        <h1>
-            Industrial<br>
-            <span>XR Development.</span>
-        </h1>
-
-        <p>
-            Exploring the intersection of industrial technology,
-            data visualization and extended reality through
-            the SIF-400 project.
-        </p>
-
-        <a class="button" href="#sprints">
-            Explore my work ↓
-        </a>
-
-    </div>
-
-
-    <!-- PROJECT OVERVIEW PANEL -->
-
-    <div class="hero-visual">
-
-        <span class="visual-label">
-            PROJECT OVERVIEW / SIF-400
-        </span>
-
-        <div class="metric">
-            <strong>01</strong>
-            <span>Industrial XR application</span>
-        </div>
-
-        <div class="metric">
-            <strong>02</strong>
-            <span>Unity & Meta Quest 3</span>
-        </div>
-
-        <div class="metric">
-            <strong>03</strong>
-            <span>Industrial data integration</span>
-        </div>
-
-        <span class="status">
-            ● PROJECT PORTFOLIO
-        </span>
-
-    </div>
-
+  </nav>
 </header>
 
+<main id="top">
 
-<!-- ABOUT SECTION -->
-
-<section class="container section" id="about">
-
-    <span class="tag">
-        Introduction / 01
-    </span>
-
-    <h2>About the project</h2>
-
-    <p>
-        The project focuses on developing an XR-based monitoring
-        application for the SIF-400 industrial station.
-        The goal is to visualize industrial measurements through
-        an interactive virtual reality interface.
+<!-- HERO -->
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Individual Project Portfolio · IPP 1 · 2026</div>
+    <h1>Industrial XR<span>Development.</span></h1>
+    <p class="lead">
+      Documenting my work as Scrum Master and XR contributor in a team
+      developing an interactive monitoring application for the SIF-400
+      industrial project. The portfolio separates my individual
+      responsibilities from the technical work completed collaboratively.
     </p>
+    <div class="actions">
+      <a class="btn primary" href="#sprints">Explore the project ↓</a>
+      <a class="btn secondary" href="#role">How we worked together</a>
+    </div>
+  </div>
 
-    <p>
-        This portfolio documents my individual work,
-        technical contributions and reflections throughout
-        Sprints 1–3.
-    </p>
-
+  <aside class="hero-card">
+    <div class="card-label">Project overview / SIF-400</div>
+    <div class="overview-row">
+      <strong>01</strong>
+      <span>Industrial XR monitoring application</span>
+    </div>
+    <div class="overview-row">
+      <strong>02</strong>
+      <span>Unity · Meta Quest 3 · industrial data</span>
+    </div>
+    <div class="overview-row">
+      <strong>03</strong>
+      <span>Team development across Sprints 1–3</span>
+    </div>
+    <span class="pill">● Collaborative project portfolio</span>
+  </aside>
 </section>
 
+<!-- PROJECT OVERVIEW -->
+<section class="wrap section" id="overview">
+  <div class="section-head">
+    <div class="section-kicker">Introduction / 01</div>
+    <h2>About the project</h2>
+    <p>
+      The project explores how extended reality can make industrial
+      information easier to understand and interact with. The team developed
+      an XR monitoring application for the SIF-400 project, using a Meta
+      Quest 3 headset to present machine information in an interactive
+      3D environment.
+    </p>
+    <p>
+      The work combined two connected parts: an industrial data pipeline
+      that collects and prepares machine information, and a Unity
+      application that presents that information to the user. The portfolio
+      covers the first three sprints, from the initial thin slice to a more
+      meaningful XR dashboard.
+    </p>
+  </div>
 
-<!-- SPRINT CONTRIBUTIONS -->
+  <div class="grid three">
+    <article class="panel">
+      <span class="label">Project focus</span>
+      <h3>Industrial monitoring</h3>
+      <p class="small">
+        Presenting machine measurements and operational states in an
+        accessible XR interface.
+      </p>
+    </article>
+    <article class="panel">
+      <span class="label">Platform</span>
+      <h3>Unity & Meta Quest 3</h3>
+      <p class="small">
+        A virtual reality application with interactive panels designed
+        for headset use.
+      </p>
+    </article>
+    <article class="panel">
+      <span class="label">Method</span>
+      <h3>Agile teamwork</h3>
+      <p class="small">
+        Development organised into sprints, with shared planning,
+        implementation, testing and review.
+      </p>
+    </article>
+  </div>
 
-<section class="container section" id="sprints">
+  <div class="section-head" style="margin-top:42px;margin-bottom:10px">
+    <div class="section-kicker">System at a glance</div>
+    <h3>From industrial signals to an XR interface</h3>
+    <p class="small">
+      The architecture below represents the team's overall solution.
+      The data-storage and pipeline implementation was primarily led by
+      my teammate, while I contributed mainly to coordination, the XR
+      side and interface development.
+    </p>
+  </div>
 
-    <span class="tag">
-        Development timeline / 02
-    </span>
+  <div class="flow">
+    <div class="flow-item">
+      <strong>Industrial station</strong>
+      <span>Machine signals</span>
+    </div>
+    <div class="flow-item">
+      <strong>OPC UA</strong>
+      <span>Data communication</span>
+    </div>
+    <div class="flow-item lead-by-teammate">
+      <strong>Node-RED</strong>
+      <span>Data processing · teammate lead</span>
+    </div>
+    <div class="flow-item lead-by-teammate">
+      <strong>InfluxDB</strong>
+      <span>Time-series storage · teammate lead</span>
+    </div>
+    <div class="flow-item">
+      <strong>Unity / Quest 3</strong>
+      <span>XR visualisation · shared integration</span>
+    </div>
+  </div>
 
-    <h2>My sprint contributions</h2>
+  <p class="flow-note">
+    Simplified representation of the team's data flow, not a claim that
+    every component was individually implemented by me.
+  </p>
+</section>
 
-    <div class="grid">
+<!-- MY ROLE -->
+<section class="wrap section" id="role">
+  <div class="section-head">
+    <div class="section-kicker">Responsibilities / 02</div>
+    <h2>My role in a collaborative project</h2>
+    <p>
+      Most of the project was developed together. I therefore distinguish
+      between responsibilities I focused on, work that was shared, and
+      areas where another team member took the lead. This gives a more
+      accurate picture of how the team delivered the application.
+    </p>
+  </div>
 
+  <div class="role-grid">
+    <article class="role-card you">
+      <div class="role-tag">My main focus</div>
+      <h3>Scrum Master & XR interface contributor</h3>
+      <ul class="clean">
+        <li>Supporting sprint planning, task coordination and follow-up.</li>
+        <li>Helping the team maintain a shared overview of progress and priorities.</li>
+        <li>Contributing to the Unity XR interface and dashboard experience.</li>
+        <li>Working with panel layout, interaction, readability and usability in VR.</li>
+        <li>Collecting feedback and helping translate it into interface improvements.</li>
+      </ul>
+    </article>
 
-        <!-- SPRINT 1 -->
+    <article class="role-card team">
+      <div class="role-tag">Teammate's main technical lead</div>
+      <h3>Data pipeline & storage</h3>
+      <ul class="clean">
+        <li>Taking primary responsibility for the InfluxDB setup and data-storage implementation.</li>
+        <li>Leading much of the work around the Node-RED data layer and data endpoints.</li>
+        <li>Working with OPC UA variables and the flow of industrial measurements.</li>
+        <li>Supporting the connection between stored data and the XR application.</li>
+      </ul>
+    </article>
+  </div>
 
-        <div class="card sprint">
+  <div class="note">
+    The responsibilities above describe the main areas of focus, not
+    isolated work packages. We discussed, tested and integrated the
+    solution as a team, and some tasks involved contributions from
+    more than one person.
+  </div>
 
-            <div class="number">
-                SPRINT 01 / FOUNDATION
-            </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Work area</th>
+          <th>How it was handled</th>
+          <th>Attribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Scrum and sprint coordination</td>
+          <td>Planning, tracking and coordinating the team's work.</td>
+          <td>My main responsibility as Scrum Master.</td>
+        </tr>
+        <tr>
+          <td>Unity XR interface</td>
+          <td>Building and improving the interactive dashboard and panels.</td>
+          <td>Shared development, with my focus on interface and usability tasks.</td>
+        </tr>
+        <tr>
+          <td>Node-RED and OPC UA</td>
+          <td>Connecting industrial data and preparing it for the application.</td>
+          <td>Primarily led by my teammate; integrated and tested collaboratively.</td>
+        </tr>
+        <tr>
+          <td>InfluxDB and data storage</td>
+          <td>Storing time-series measurements for later use.</td>
+          <td>My teammate took the main responsibility.</td>
+        </tr>
+        <tr>
+          <td>Testing and evaluation</td>
+          <td>Checking the application, discussing issues and gathering feedback.</td>
+          <td>Shared team activity; I contributed to XR usability evaluation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-            <h3>Getting started</h3>
+<!-- SPRINTS -->
+<section class="wrap section" id="sprints">
+  <div class="section-head">
+    <div class="section-kicker">Contribution log / 03</div>
+    <h2>Development across Sprints 1–3</h2>
+    <p>
+      The project progressed from an initial working slice to real
+      industrial data and a more complete XR dashboard. The summaries
+      below focus on my role while acknowledging the shared implementation
+      behind each increment.
+    </p>
+  </div>
 
-            <p>
-                End-to-end thin slice
-            </p>
-
-            <ul>
-                <li>Development environment setup</li>
-                <li>Initial XR application</li>
-                <li>Project planning and coordination</li>
-            </ul>
-
-            <div class="placeholder">
-                Add Jira keys, challenges and evidence.
-            </div>
-
-        </div>
-
-
-        <!-- SPRINT 2 -->
-
-        <div class="card sprint">
-
-            <div class="number">
-                SPRINT 02 / INTEGRATION
-            </div>
-
-            <h3>Connecting data</h3>
-
-            <p>
-                Real data through pipeline
-            </p>
-
-            <ul>
-                <li>Industrial data integration</li>
-                <li>Node-RED and OPC UA</li>
-                <li>Data pipeline testing</li>
-            </ul>
-
-            <div class="placeholder">
-                Add Jira keys, challenges and evidence.
-            </div>
-
-        </div>
-
-
-        <!-- SPRINT 3 -->
-
-        <div class="card sprint">
-
-            <div class="number">
-                SPRINT 03 / VISUALIZATION
-            </div>
-
-            <h3>Making it interactive</h3>
-
-            <p>
-                Meaningful visualization
-            </p>
-
-            <ul>
-                <li>Unity XR interface</li>
-                <li>Interactive dashboard panels</li>
-                <li>Usability improvements</li>
-            </ul>
-
-            <div class="placeholder">
-                Add Jira keys, challenges and evidence.
-            </div>
-
-        </div>
-
+  <!-- SPRINT 1 -->
+  <article class="sprint">
+    <div class="sprint-head">
+      <div>
+        <h3>Sprint 1 — End-to-end thin slice</h3>
+        <p>27 October – 9 November 2026 · Establishing the development environment</p>
+      </div>
+      <span class="status">Foundation</span>
     </div>
 
-</section>
-
-
-<!-- TECHNICAL CONTRIBUTION -->
-
-<section class="container section" id="technical">
-
-    <span class="tag">
-        Engineering / 03
-    </span>
-
-    <h2>Technical contribution</h2>
-
-    <div class="technical-box">
-
-        <h3>
-            Interactive XR monitoring interface
-        </h3>
-
-        <p>
-            A closer look at my technical work, including
-            the problems encountered, implementation decisions
-            and the results of development.
+    <div class="sprint-body">
+      <div>
+        <h4>Team objective</h4>
+        <p class="small">
+          Get the toolchain working and create an initial application
+          that could display a value from a mock data source.
         </p>
 
-        <div class="placeholder">
-            Add Unity screenshots, code excerpts,
-            technical explanations and Jira references.
-        </div>
+        <h4>My contribution</h4>
+        <ul>
+          <li>Contributed to getting the project started and establishing a shared understanding of the first end-to-end goal.</li>
+          <li>Supported sprint organisation and coordination in my Scrum Master role.</li>
+          <li>Worked with the team on the initial XR application and the first steps towards displaying data.</li>
+        </ul>
+      </div>
 
+      <div>
+        <h4>Shared team development</h4>
+        <ul>
+          <li>Setting up Unity and supporting development tools.</li>
+          <li>Creating the initial XR application and mock-data connection.</li>
+          <li>Exploring how the data source and headset application would communicate.</li>
+        </ul>
+
+        <h4>Learning and outcome</h4>
+        <p class="small">
+          The first sprint established the technical foundation. It also
+          showed that a feature needed to be tested on the actual headset,
+          not only in the Unity editor, to confirm that the full experience
+          worked.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SPRINT 2 -->
+  <article class="sprint">
+    <div class="sprint-head">
+      <div>
+        <h3>Sprint 2 — Real data through the pipeline</h3>
+        <p>9 – 22 November 2026 · Connecting the industrial data source</p>
+      </div>
+      <span class="status">Integration</span>
     </div>
 
+    <div class="sprint-body">
+      <div>
+        <h4>Team objective</h4>
+        <p class="small">
+          Move beyond mock values and establish a route for real industrial
+          measurements to reach the XR application.
+        </p>
+
+        <h4>My contribution</h4>
+        <ul>
+          <li>Focused on the XR application side and how incoming data would be presented in the headset.</li>
+          <li>Participated in integration discussions and testing between the data pipeline and Unity.</li>
+          <li>Helped coordinate work and keep sprint progress visible as Scrum Master.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Teammate's main responsibility</h4>
+        <ul>
+          <li>Led much of the Node-RED and OPC UA data integration.</li>
+          <li>Took the main responsibility for InfluxDB setup and storing measurements.</li>
+          <li>Worked on preparing data for the application and historical storage.</li>
+        </ul>
+
+        <h4>Shared challenge</h4>
+        <p class="small">
+          A key integration challenge was making sure the data path worked
+          across the computer, local network and headset. At this stage,
+          data could be seen on the computer, while getting it consistently
+          into the headset remained an area to resolve.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SPRINT 3 -->
+  <article class="sprint">
+    <div class="sprint-head">
+      <div>
+        <h3>Sprint 3 — Meaningful visualisation</h3>
+        <p>23 November – 7 December 2026 · Improving the XR dashboard</p>
+      </div>
+      <span class="status">User experience</span>
+    </div>
+
+    <div class="sprint-body">
+      <div>
+        <h4>Team objective</h4>
+        <p class="small">
+          Make the application more useful by presenting information
+          through an understandable, interactive XR dashboard.
+        </p>
+
+        <h4>My contribution and focus</h4>
+        <ul>
+          <li>Contributed to the Unity XR interface and organisation of dashboard panels.</li>
+          <li>Worked on improving panel interaction and positioning so users could move panels into a comfortable arrangement.</li>
+          <li>Contributed to interface refinement, including network settings, descriptive/count information and a more transparent, dimensional visual style.</li>
+          <li>Considered readability and how the layout feels when viewed through the headset.</li>
+          <li>Gathered informal user feedback and used it to evaluate the interface.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Shared team development</h4>
+        <ul>
+          <li>Connecting the visual dashboard to the data delivered by the pipeline.</li>
+          <li>Testing the application and refining the presentation of machine information.</li>
+          <li>Discussing and implementing improvements based on sprint feedback.</li>
+        </ul>
+
+        <h4>Outcome</h4>
+        <p class="small">
+          The dashboard became more structured and interactive. The
+          ability to move panels helped address the initial concern that
+          the panels might need to be curved: once users understood that
+          panels could be repositioned, curved panels were no longer
+          necessary.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCREENSHOTS -->
+  <div class="section-head" style="margin-top:42px;margin-bottom:12px">
+    <div class="section-kicker">Project evidence</div>
+    <h3>Selected screenshots from the repository</h3>
+    <p class="small">
+      Images are loaded from the existing images folder. Keep the
+      filenames unchanged when uploading the updated page.
+    </p>
+  </div>
+
+  <div class="evidence">
+    <figure>
+      <img src="images/s1_unity_mock.jpg" alt="Initial Unity mock application" loading="lazy">
+      <figcaption>
+        <strong>Sprint 1 — Initial XR application</strong>
+        Early interface and mock-data development.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/s1_nodered_json.jpg" alt="Node-RED JSON mock data" loading="lazy">
+      <figcaption>
+        <strong>Sprint 1 — Mock data</strong>
+        Example of the data structure used during early integration.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/s2_headset.jpg" alt="Headset application during Sprint 2" loading="lazy">
+      <figcaption>
+        <strong>Sprint 2 — Headset testing</strong>
+        Testing the application on the Meta Quest 3.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/s2_influx.jpg" alt="InfluxDB data view" loading="lazy">
+      <figcaption>
+        <strong>Sprint 2 — Data storage</strong>
+        Evidence of the team's InfluxDB work, primarily led by my teammate.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/s3_before.jpg" alt="Earlier XR dashboard design" loading="lazy">
+      <figcaption>
+        <strong>Sprint 3 — Earlier interface</strong>
+        An earlier stage of the dashboard design.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/s3_dashboard.jpg" alt="Updated XR dashboard" loading="lazy">
+      <figcaption>
+        <strong>Sprint 3 — Updated dashboard</strong>
+        More developed panel layout and dashboard structure.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/s3_headset_live.jpg" alt="Live data shown in the XR headset" loading="lazy">
+      <figcaption>
+        <strong>Sprint 3 — XR application</strong>
+        Live information presented in the headset.
+      </figcaption>
+    </figure>
+  </div>
 </section>
 
+<!-- TECHNICAL CONTRIBUTION -->
+<section class="wrap section" id="technical">
+  <div class="section-head">
+    <div class="section-kicker">Technical overview / 04</div>
+    <h2>How the solution fits together</h2>
+    <p>
+      The application depends on several components working together.
+      My main interest and contribution were on the XR presentation side,
+      while the data layer and storage were primarily led by my teammate.
+      The integration itself required continuous collaboration.
+    </p>
+  </div>
+
+  <div class="grid">
+    <article class="panel">
+      <span class="label">Data acquisition and preparation</span>
+      <h3>OPC UA & Node-RED</h3>
+      <p class="small">
+        Industrial values are made available through the communication
+        and processing layer. Node-RED helps prepare information in a
+        format that can be consumed by the application.
+      </p>
+      <p class="small">
+        <strong style="color:var(--amber)">Primary lead:</strong>
+        teammate, with integration and testing shared across the group.
+      </p>
+    </article>
+
+    <article class="panel">
+      <span class="label">Data persistence</span>
+      <h3>InfluxDB</h3>
+      <p class="small">
+        InfluxDB is used for time-series storage, supporting the
+        recording of measurements and the possibility of viewing
+        historical information.
+      </p>
+      <p class="small">
+        <strong style="color:var(--amber)">Primary lead:</strong>
+        teammate. This portfolio credits him for taking the main
+        responsibility for the storage implementation.
+      </p>
+    </article>
+
+    <article class="panel">
+      <span class="label">XR application</span>
+      <h3>Unity & Meta Quest 3</h3>
+      <p class="small">
+        The Unity application presents industrial information through
+        panels in a virtual environment. The interface needs to remain
+        readable and easy to interact with using headset controls.
+      </p>
+      <p class="small">
+        <strong style="color:var(--sage-light)">My focus:</strong>
+        interface layout, panel interaction, usability and XR
+        presentation, developed collaboratively.
+      </p>
+    </article>
+
+    <article class="panel">
+      <span class="label">Team process</span>
+      <h3>Agile development</h3>
+      <p class="small">
+        Sprint goals and reviews helped the group move from a working
+        foundation towards real data integration and a more meaningful
+        dashboard.
+      </p>
+      <p class="small">
+        <strong style="color:var(--sage-light)">My focus:</strong>
+        Scrum Master responsibilities, coordination and making
+        progress visible.
+      </p>
+    </article>
+  </div>
+
+  <div class="section-head" style="margin-top:38px;margin-bottom:12px">
+    <div class="section-kicker">Tools and technologies</div>
+    <h3>Technology used by the team</h3>
+  </div>
+
+  <div class="tech-list">
+    <div class="tech"><strong>Unity</strong><span>XR application development</span></div>
+    <div class="tech"><strong>Meta Quest 3</strong><span>Headset testing and interaction</span></div>
+    <div class="tech"><strong>Node-RED</strong><span>Data flow and endpoints</span></div>
+    <div class="tech"><strong>OPC UA</strong><span>Industrial communication</span></div>
+    <div class="tech"><strong>InfluxDB</strong><span>Time-series data storage</span></div>
+    <div class="tech"><strong>Jira</strong><span>Sprint planning and task tracking</span></div>
+  </div>
+</section>
 
 <!-- REFLECTION -->
+<section class="wrap section" id="reflection">
+  <div class="section-head">
+    <div class="section-kicker">Self-assessment / 05</div>
+    <h2>Reflection and learning</h2>
+    <p>
+      Working on an industrial XR application required more than
+      building individual features. The team had to coordinate software,
+      data communication and headset interaction, while making sure
+      that the result was understandable to someone using it.
+    </p>
+  </div>
 
-<section class="container section" id="reflection">
+  <div class="reflection">
+    <article class="panel">
+      <span class="label">What went well</span>
+      <h3>Collaboration and iteration</h3>
+      <p class="small">
+        The team was able to bring together different technical areas
+        and improve the application incrementally. Iterating on the
+        interface made it easier to identify what worked in the headset
+        and what needed refinement.
+      </p>
+    </article>
 
-    <span class="tag">
-        Learning / 04
-    </span>
+    <article class="panel">
+      <span class="label">What was challenging</span>
+      <h3>Integration and usability</h3>
+      <p class="small">
+        The project depended on several connected components. A working
+        data flow on a computer did not automatically mean that it would
+        work in the headset. XR interaction also required testing beyond
+        what looked correct in the editor.
+      </p>
+    </article>
 
-    <h2>Reflection and development</h2>
+    <article class="panel">
+      <span class="label">What I learned</span>
+      <h3>Think about the whole system</h3>
+      <p class="small">
+        I developed a better understanding of how coordination, data
+        integration and interface design affect one another. As Scrum
+        Master, I also saw the importance of keeping tasks visible and
+        connecting sprint goals to a testable result.
+      </p>
+    </article>
+  </div>
 
-    <div class="grid">
+  <div class="panel soft" style="margin-top:18px">
+    <span class="label">External feedback</span>
+    <p class="quote">
+      “It was quick to understand how it works, and the colour scheme was good.”
+    </p>
+    <p class="small">
+      Feedback from an external user (my brother). He initially suggested
+      that the panels could be curved, but after discovering that the
+      panels could be moved, he felt that the existing approach worked
+      well. This highlighted the importance of making interactions
+      discoverable, not only designing the interface itself.
+    </p>
+  </div>
 
-
-        <div class="card reflection">
-
-            <h3>What went well</h3>
-
-            <p>
-                Document successful contributions,
-                collaboration and lessons learned.
-            </p>
-
-        </div>
-
-
-        <div class="card reflection">
-
-            <h3>Challenges</h3>
-
-            <p>
-                Explain technical difficulties,
-                decisions and how they were handled.
-            </p>
-
-        </div>
-
-
-        <div class="card reflection">
-
-            <h3>Looking ahead</h3>
-
-            <p>
-                Identify improvements and goals
-                for Sprint 4.
-            </p>
-
-        </div>
-
-    </div>
-
+  <div class="note">
+    This portfolio documents Sprints 1–3. Any further development,
+    testing or improvements after this period should be added as a
+    separate update rather than presented as completed work here.
+  </div>
 </section>
 
-
-<!-- FOOTER -->
+</main>
 
 <footer>
-
-    Roger · Industrial XR Portfolio · 2026
-
+  <span>Roger.</span> · Individual Project Portfolio · Industrial XR · 2026
 </footer>
 
 </body>
